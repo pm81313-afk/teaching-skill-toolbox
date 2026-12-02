@@ -34,7 +34,7 @@ function renderExternal(){
  $('external-count').textContent=`${found.length} 個技能`;
  const root=$('external-cards');root.replaceChildren();
  if(!found.length)root.append(el('p','empty','找不到符合條件的技能，請試試其他關鍵字或篩選條件。'));
- for(const skill of found.slice(0,externalLimit)){const card=el('article','card');card.append(el('div','category',`${skill.source} · ${skill.category}`),el('h3','',skill.title),el('small','',skill.slug),el('p','',skill.description));const foot=el('div','foot');const link=el('a','linkbtn','查看完整技能 →');link.href=skill.url;link.target='_blank';link.rel='noopener noreferrer';foot.append(link);card.append(foot);root.append(card)}
+ for(const skill of found.slice(0,externalLimit)){const card=el('article','card');card.append(el('div','category',`${skill.source} · ${skill.category}`),el('h3','',skill.title),el('small','',skill.slug),el('p','',skill.description));const foot=el('div','foot');const link=el('a','linkbtn','查看完整技能 →');link.href=skill.url;link.target='_blank';link.rel='noopener noreferrer';foot.append(link);card.append(foot);const guide=el('a','linkbtn','中文索引與範例 ↗');guide.href='https://clas0429.github.io/web/';guide.target='_blank';guide.rel='noopener noreferrer';card.append(guide);root.append(card)}
  $('external-more').hidden=found.length<=externalLimit;
 }
 for(const id of ['external-search','external-source','external-category'])$(id).addEventListener(id==='external-search'?'input':'change',()=>{externalLimit=24;renderExternal()});
